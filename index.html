@@ -1,118 +1,388 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="light">
+<html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#121A24">
-  <title>MY HOMS — My HOMS, My Responsibility</title>
-
-  <!-- PWA -->
-  <link rel="manifest" href="./manifest.json">
-  <link rel="apple-touch-icon" href="./icon-192.png">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..500,0..1,0&icon_names=account_circle,account_tree,add,add_a_photo,add_circle,add_location_alt,add_photo_alternate,add_task,admin_panel_settings,alarm,analytics,apartment,approval,arrow_back,arrow_downward,arrow_drop_down_circle,arrow_forward,arrow_upward,assignment,assignment_late,attach_file,auto_awesome,auto_fix_high,backup,badge,bar_chart,block,build_circle,calendar_month,calendar_today,campaign,cancel,celebration,chat,check,check_box,check_circle,checklist,chevron_left,chevron_right,chips,circle,clinical_notes,close,cloud_done,cloud_off,cloud_upload,commit,content_copy,contrast,corporate_fare,dangerous,dark_mode,dashboard,database,date_range,delete,description,docs,domain,done,done_all,donut_large,download,draft,drag_indicator,draw,dropdown,dry,dynamic_form,eco,edit,edit_calendar,edit_document,edit_note,email,emergency,engineering,error,event,event_busy,event_repeat,eyebrow,fact_check,filter_alt,filter_alt_off,flag,forum,functions,gavel,gpp_bad,grading,grid_on,group,group_add,groups,hd,health_and_safety,health_metrics,help,hide,history,home,hourglass_top,how_to_reg,image,inbox,info,input,insights,inventory_2,key,label,leaderboard,light,light_mode,link,list,list_alt,local_fire_department,local_hospital,location_off,location_on,lock,lock_open,lock_reset,login,logout,mail,manage_accounts,map,medical_services,menu,menu_book,mode,monitor_heart,monitoring,mp,note,notes,notifications,notifications_active,notifications_off,open_in_full,outbox,password,pattern,payments,pending,percent,person,person_add,person_alert,person_check,person_off,person_remove,person_search,personal_injury,phone,photo_camera,picture_as_pdf,pin,play_arrow,playlist_add,policy,print,priority_high,publish,query_stats,quiz,radio,radio_button_checked,radio_button_unchecked,rate_review,refresh,replay,restart_alt,rule,save,schedule,school,score,script,search,search_off,segment,select,select_all,send,shield,shift,short_text,sick,signal_cellular_alt,signal_cellular_connected_no_internet_0_bar,smartphone,sort,speed,star,start,summarize,supervisor_account,support_agent,swap_horiz,switch,sync,table_chart,tabs,tag,target,task_alt,timeline,trending_up,troubleshoot,tune,undo,upload,upload_file,verified,verified_user,visibility,warning,workspace_premium,zoom_in&display=block" rel="stylesheet">
-  <link rel="stylesheet" href="./css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>KasirKu</title>
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#2563eb">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
-  <!-- Layar awal: tampil < 1 detik; aplikasi dirender dari cache lokal bila sesi masih berlaku -->
-  <div id="boot"><img id="bootLogo" alt="MY HOMS"><div class="spin" style="color:#F26522;width:22px;height:22px"></div><div class="small">Memuat MY HOMS…</div></div>
 
-  <div id="login"></div>
+<!-- ======================= LOGIN ======================= -->
+<div id="authView" class="auth-view">
+  <form id="loginForm" class="auth-card">
+    <h1 class="auth-title">KasirKu</h1>
+    <p class="auth-subtitle">Masuk untuk mulai bertransaksi</p>
+    <label>Username</label>
+    <input type="text" id="loginUsername" placeholder="owner / kasir" required autocomplete="username">
+    <label>Password</label>
+    <input type="password" id="loginPassword" placeholder="Password" required autocomplete="current-password">
+    <button type="submit" id="btnLogin" class="btn-primary btn-block">Masuk</button>
+  </form>
+</div>
 
-  <div id="app" class="app">
-    <aside id="sb" class="sb" aria-label="Navigasi utama">
-      <div class="sb-hd"><div class="emb"><img id="sbLogo" alt="MY HOMS"></div><div class="wm-box"><div class="wm">MY <b>HOMS</b></div><div class="wm-s">SHEC Enterprise</div></div></div>
-      <div id="sbSite" class="sb-site"></div>
-      <nav id="sbNav" class="sb-nav"></nav>
-      <div class="sb-ft"><div class="sync"><i id="netDot" class="dot"></i><span id="netTxt">Online · Auto-Sync</span></div>
-        <div class="xs" style="color:#6F7D92;margin-top:10px;text-align:center">MY HOMS, MY RESPONSIBILITY</div></div>
-    </aside>
-    <div id="scrim" class="scrim"></div>
-    <div class="main">
-      <header class="top">
-        <button class="ib-btn" id="btnMenu" aria-label="Buka menu"><span class="ms">menu</span></button>
-        <div class="grow"><div id="topTitle" class="ttl">MY HOMS</div><div id="topCrumb" class="crumb"></div></div>
-        <div id="topScope" class="pill outline lc hide-m"></div>
-        <button class="ib-btn hide" id="btnInstall" aria-label="Pasang aplikasi" title="Pasang MY HOMS sebagai aplikasi"><span class="ms">download</span></button>
-        <button class="ib-btn hide-m" id="btnTheme" aria-label="Ganti tema"><span class="ms">dark_mode</span></button>
-        <button class="ib-btn" id="btnBell" aria-label="Notifikasi"><span class="ms">notifications</span><span id="bellBdg" class="bdg hide">0</span></button>
-        <div class="who" id="btnWho"><div><div id="whoNm" class="nm"></div><div id="whoRl" class="rl"></div></div><div id="whoAv" class="av"></div></div>
-      </header>
-      <div id="netBar" class="offline hide"><span class="ms">signal_cellular_connected_no_internet_0_bar</span><span id="netBarTxt">Sinyal lemah — data aman sebagai draft di perangkat dan dikirim otomatis saat tersambung.</span></div>
-      <div id="urgent" class="urgent hide"></div>
-      <main id="view" class="view" tabindex="-1"></main>
+<!-- ======================= APP SHELL ======================= -->
+<div id="appShell" class="app-shell">
+
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-brand">
+      <img id="brandLogo" src="" alt="" style="display:none">
+      <span id="brandNama">KasirKu</span>
     </div>
-    <nav id="bn" class="bn" aria-label="Navigasi bawah"></nav>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-link" data-section="kasir" onclick="navigateTo('kasir')">🧾 Kasir</a>
+      <a href="#" class="nav-link" data-section="produk" onclick="navigateTo('produk')">📦 Produk</a>
+      <a href="#" class="nav-link" data-section="riwayat" onclick="navigateTo('riwayat')">🕘 Riwayat Transaksi</a>
+      <a href="#" class="nav-link" data-section="dashboard" onclick="navigateTo('dashboard')" data-owner-only>📊 Dashboard</a>
+      <a href="#" class="nav-link" data-section="pengaturan" onclick="navigateTo('pengaturan')" data-owner-only>⚙️ Pengaturan</a>
+      <a href="#" class="nav-link" data-section="akun" onclick="navigateTo('akun')">👤 Akun Saya</a>
+    </nav>
+    <button class="btn-logout" onclick="doLogout()">Keluar</button>
+  </aside>
+
+  <div class="main-area">
+    <header class="topbar">
+      <button class="btn-icon-lg" onclick="toggleSidebar()">☰</button>
+      <h2 id="pageTitle">Kasir</h2>
+      <span id="userNama" class="user-badge"></span>
+    </header>
+
+    <main class="main-content">
+
+      <!-- ---------------- KASIR / POS ---------------- -->
+      <section id="section-kasir" class="content-section active">
+        <div class="pos-layout">
+          <div class="pos-products">
+            <div class="pos-toolbar">
+              <input type="text" placeholder="Cari produk..." oninput="handleSearchProduk(this.value)">
+              <select id="filterKategori" onchange="handleSearchProduk(document.querySelector('.pos-toolbar input').value)"></select>
+            </div>
+            <div id="produkGrid" class="produk-grid"></div>
+          </div>
+          <div class="pos-cart">
+            <h3>Keranjang</h3>
+            <div id="cartItems" class="cart-items"></div>
+            <div class="cart-footer">
+              <div class="cart-total-row"><span>Subtotal</span><span id="cartSubtotal">Rp0</span></div>
+              <div class="cart-total-row" id="cartPajakRow" style="display:none"><span id="cartPajakLabel">Pajak</span><span id="cartPajak">Rp0</span></div>
+              <div class="cart-total-row"><span>Total</span><span id="cartTotal">Rp0</span></div>
+              <div style="margin-bottom:10px">
+                <label style="display:block;font-size:0.8rem;color:var(--text-muted);margin-bottom:4px">Nama Pelanggan (opsional)</label>
+                <input type="text" id="posPelanggan" placeholder="Umum" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px">
+              </div>
+              <div id="blokCatatanTambahan" style="display:none;margin-bottom:10px;gap:8px">
+                <div style="flex:1">
+                  <label id="labelPosCatatan1" style="display:block;font-size:0.8rem;color:var(--text-muted);margin-bottom:4px">Catatan 1</label>
+                  <input type="text" id="posCatatan1" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px">
+                </div>
+                <div style="flex:1">
+                  <label id="labelPosCatatan2" style="display:block;font-size:0.8rem;color:var(--text-muted);margin-bottom:4px">Catatan 2</label>
+                  <input type="text" id="posCatatan2" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px">
+                </div>
+              </div>
+              <div style="margin-bottom:10px">
+                <label style="display:block;font-size:0.8rem;color:var(--text-muted);margin-bottom:4px">Metode Bayar</label>
+                <select id="posMetode" onchange="toggleUangTunai()" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px">
+                  <option value="Tunai">💵 Tunai</option>
+                  <option value="Non Tunai">💳 Non Tunai (QRIS/Debit/Transfer)</option>
+                </select>
+              </div>
+              <div id="blokUangTunai" style="margin-bottom:10px">
+                <label style="display:block;font-size:0.8rem;color:var(--text-muted);margin-bottom:4px">Uang Diterima (kosongkan jika uang pas)</label>
+                <input type="number" id="posUangDiterima" min="0" placeholder="0" oninput="hitungKembalianTampilan()" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px">
+                <p id="posKembalianInfo" style="font-size:0.82rem;margin:6px 0 0;color:var(--text-muted)"></p>
+              </div>
+              <div style="margin-bottom:10px;display:flex;gap:8px">
+                <div style="flex:1">
+                  <label style="display:block;font-size:0.8rem;color:var(--text-muted);margin-bottom:4px">Tanggal Transaksi (opsional)</label>
+                  <input type="date" id="posTanggalManual" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px">
+                </div>
+                <div style="flex:1">
+                  <label style="display:block;font-size:0.8rem;color:var(--text-muted);margin-bottom:4px">Jam Transaksi (opsional)</label>
+                  <input type="time" id="posJamManual" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px">
+                </div>
+              </div>
+              <div style="margin-bottom:10px">
+                <p style="font-size:0.75rem;color:var(--text-muted);margin:0">
+                  Kosongkan untuk pakai tanggal & jam sekarang otomatis. Isi hanya kalau mencatat penjualan yang telat diinput — bisa isi salah satu atau keduanya. Tidak bisa dibuat menjadi waktu di masa depan: kalau tanggal & jam yang dipilih ternyata belum terjadi, sistem otomatis memakai waktu sekarang.
+                </p>
+              </div>
+              <div style="margin-bottom:10px">
+                <label style="display:block;font-size:0.8rem;color:var(--text-muted);margin-bottom:4px">Model Struk</label>
+                <div style="display:flex;gap:6px">
+                  <select id="posTemplate" onchange="tampilkanPratinjauTemplate(this.value)" style="flex:1;padding:9px 12px;border:1px solid var(--border);border-radius:8px"></select>
+                  <button type="button" class="btn-secondary" onclick="tampilkanPratinjauTemplate(el('posTemplate').value)" title="Lihat pratinjau">👁️</button>
+                </div>
+              </div>
+              <button id="btnBayar" class="btn-primary btn-block" onclick="handleCheckout()" disabled>Bayar &amp; Cetak Struk</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------------- PRODUK ---------------- -->
+      <section id="section-produk" class="content-section">
+        <div class="section-header">
+          <h3>Kelola Produk</h3>
+          <button class="btn-primary" onclick="openProdukModal()" data-owner-only>+ Tambah Produk</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Nama</th><th>Kategori</th><th>Harga Jual</th><th>Stok</th><th>Status</th><th>Aksi</th></tr></thead>
+            <tbody id="produkTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ---------------- RIWAYAT TRANSAKSI ---------------- -->
+      <section id="section-riwayat" class="content-section">
+        <div class="section-header">
+          <h3>Riwayat Transaksi</h3>
+          <input type="date" onchange="searchRiwayat(this.value)">
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>ID Transaksi</th><th>Tanggal</th><th>Kasir</th><th>Bayar</th><th>Total</th><th>Status</th><th>Aksi</th></tr></thead>
+            <tbody id="riwayatTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ---------------- DASHBOARD ---------------- -->
+      <section id="section-dashboard" class="content-section">
+        <h3>Ringkasan</h3>
+        <div class="kpi-row">
+          <div class="kpi-card"><div class="kpi-icon">💰</div><div><div class="kpi-value" id="kpiOmzetHari">Rp0</div><div class="kpi-label">Omzet Hari Ini</div></div></div>
+          <div class="kpi-card"><div class="kpi-icon">🧾</div><div><div class="kpi-value" id="kpiTrxHari">0</div><div class="kpi-label">Transaksi Hari Ini</div></div></div>
+          <div class="kpi-card"><div class="kpi-icon">📈</div><div><div class="kpi-value" id="kpiOmzetBulan">Rp0</div><div class="kpi-label">Omzet Bulan Ini</div></div></div>
+        </div>
+        <div class="card">
+          <h4>Produk Terlaris</h4>
+          <ul id="dashTerlaris" class="simple-list"></ul>
+        </div>
+      </section>
+
+      <!-- ---------------- PENGATURAN ---------------- -->
+      <section id="section-pengaturan" class="content-section">
+        <h3>Pengaturan Toko</h3>
+        <form id="pengaturanForm" class="card form-grid">
+          <div><label>Nama Toko</label><input type="text" id="stNamaToko" required></div>
+          <div><label>No. Telepon</label><input type="text" id="stTelepon"></div>
+          <div class="span-2"><label>Alamat</label><input type="text" id="stAlamat"></div>
+          <div class="span-2">
+            <label>Logo Toko</label>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              <input type="file" id="stLogoFile" accept="image/*" style="flex:1;min-width:180px">
+              <button type="button" class="btn-sm btn-sm-outline" onclick="hapusLogo()">✕ Hapus Logo</button>
+            </div>
+            <div id="stLogoStatus" style="font-size:0.78rem;color:var(--text-muted);margin-top:4px"></div>
+            <input type="text" id="stLogoUrl" placeholder="atau tempel URL gambar di sini (opsional)" style="margin-top:6px">
+            <p style="font-size:0.76rem;color:var(--text-muted);margin:4px 0 0">
+              Upload langsung dari HP/laptop lebih aman dari gagal cetak (tidak kena masalah CORS). Gambar otomatis diperkecil & diproses jadi hitam-putih.
+            </p>
+          </div>
+          <div><label>Pajak / Service Charge (%)</label>
+            <input type="number" id="stPajakPersen" min="0" max="100" step="0.1" placeholder="0">
+            <p style="font-size:0.75rem;color:var(--text-muted);margin:4px 0 0">
+              Kosongkan atau isi 0 bila tidak ada pajak. Dihitung otomatis dari (Subtotal − Diskon) saat checkout.
+            </p>
+          </div>
+          <div><label>Awalan Nomor Struk</label>
+            <input type="text" id="stAwalanNomor" maxlength="6" placeholder="TRX" style="text-transform:uppercase">
+            <p style="font-size:0.75rem;color:var(--text-muted);margin:4px 0 0">
+              Nomor struk otomatis dibuat urut per hari, contoh: <b id="contohNomorStruk">TRX261122-0001</b>. Ganti awalan sesuai suka (misal nama toko: "TM").
+            </p>
+          </div>
+          <div><label>Estimasi Selesai (jam)</label>
+            <input type="number" id="stEstimasiJam" min="0" step="0.5" placeholder="0">
+            <p style="font-size:0.75rem;color:var(--text-muted);margin:4px 0 0">
+              Untuk bisnis jasa (mis. laundry): isi jumlah jam pengerjaan, otomatis dihitung dari jam transaksi dan muncul di struk sebagai "Est Selesai". Kosongkan/0 bila tidak dipakai.
+            </p>
+          </div>
+          <div>
+            <label>Label Catatan Tambahan 1 &amp; 2 (opsional)</label>
+            <div style="display:flex;gap:8px">
+              <input type="text" id="stLabelCatatan1" placeholder="mis. Parfum" style="flex:1">
+              <input type="text" id="stLabelCatatan2" placeholder="mis. Catatan" style="flex:1">
+            </div>
+            <p style="font-size:0.75rem;color:var(--text-muted);margin:4px 0 0">
+              Isi salah satu/keduanya untuk memunculkan 2 kolom catatan bebas saat checkout (kosongkan untuk menyembunyikannya).
+            </p>
+          </div>
+          <div class="span-2"><label>Footer Struk</label><input type="text" id="stFooter"></div>
+          <div><label>Ukuran Kertas Printer</label>
+            <select id="stKertas"><option value="58">58 mm</option><option value="80">80 mm</option></select>
+          </div>
+          <div style="align-self:end">
+            <button type="button" class="btn-secondary" onclick="hubungkanPrinter()">🔵 Hubungkan Printer Bluetooth</button>
+          </div>
+          <div class="span-2">
+            <label>Galeri Template Struk</label>
+            <p style="font-size:0.82rem;color:var(--text-muted);margin:0 0 10px">
+              Pilih model siap pakai sesuai jenis usaha, lalu klik "Gunakan" untuk memuatnya ke editor di bawah
+              (jangan lupa klik "Simpan Pengaturan" setelahnya). Anda juga bisa menyimpan hasil racikan sendiri sebagai template baru.
+            </p>
+            <div id="galeriTemplate" style="display:flex;flex-direction:column;gap:14px;margin-bottom:14px"></div>
+            <div style="display:flex;gap:8px;margin-bottom:16px">
+              <button type="button" class="btn-secondary" onclick="simpanTemplateKeLibrary()">💾 Simpan Racikan Ini sebagai Template Baru</button>
+            </div>
+
+            <label>Tampilan Struk Aktif (dipakai sebagai default saat tidak memilih template lain)</label>
+            <div style="display:flex;gap:8px;margin-bottom:10px">
+              <button type="button" id="btnModeMudah" class="btn-secondary" onclick="pilihModeTemplate('mudah')">🔘 Mode Mudah</button>
+              <button type="button" id="btnModeLanjutan" class="btn-secondary" onclick="pilihModeTemplate('lanjutan')">💻 Mode Lanjutan (kode)</button>
+            </div>
+
+            <!-- Editor (Mode Mudah / Mode Lanjutan) berdampingan dengan Pratinjau, supaya
+                 tidak perlu bolak-balik scroll atas-bawah saat custom struk. Di layar sempit
+                 (HP) otomatis susun ke bawah seperti biasa — lihat .tpl-editor-layout di CSS. -->
+            <div class="tpl-editor-layout">
+              <div>
+                <!-- MODE MUDAH: susun struk seperti formulir — tambah/hapus/urutkan baris -->
+                <div id="templateModeMudah" style="display:none">
+                  <p style="font-size:0.82rem;color:var(--text-muted);margin:0 0 10px">
+                    Susun struk Anda baris demi baris. Pakai ↑↓ untuk mengurutkan, ✕ untuk menghapus, lalu atur rata/tebal/ukuran tiap baris.
+                  </p>
+                  <div id="strukBlocks" style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px"></div>
+                  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px;background:#f8fafc;border-radius:8px">
+                    <select id="tambahBlokTipe" style="flex:1;min-width:180px;padding:9px 10px;border:1px solid var(--border);border-radius:8px">
+                      <option value="teks">Teks Bebas</option>
+                      <option value="garis">Garis Pembatas</option>
+                      <option value="spasi">Spasi Kosong</option>
+                      <option value="judul_toko">Nama Toko</option>
+                      <option value="alamat_toko">Alamat Toko</option>
+                      <option value="telepon_toko">No. Telepon Toko</option>
+                      <option value="info_transaksi">Info Transaksi (No/Tanggal/Kasir/Bayar)</option>
+                      <option value="daftar_item">Daftar Barang</option>
+                      <option value="ringkasan_total">Subtotal &amp; Total</option>
+                      <option value="logo">Logo</option>
+                      <option value="qr">QR Code</option>
+                      <option value="footer">Footer</option>
+                    </select>
+                    <button type="button" class="btn-primary" onclick="tambahBlokStruk()">+ Tambah Baris</button>
+                  </div>
+                </div>
+
+                <!-- MODE LANJUTAN: edit kode template langsung, bebas bentuk apapun -->
+                <div id="templateModeLanjutan" style="display:none">
+                  <textarea id="stTemplate" rows="16" spellcheck="false"
+                    style="width:100%;font-family:'Courier New',monospace;font-size:0.82rem;padding:10px;border:1px solid var(--border);border-radius:8px;white-space:pre"></textarea>
+                  <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+                    <button type="button" class="btn-secondary" onclick="pratinjauStruk()">👁️ Pratinjau</button>
+                    <button type="button" class="btn-secondary" onclick="resetTemplateStruk()">↺ Kembalikan ke Bawaan</button>
+                  </div>
+                  <details style="margin-top:10px">
+                    <summary style="cursor:pointer;font-size:0.85rem;color:var(--text-muted)">📖 Panduan kode template</summary>
+                    <div id="panduanTemplate" style="font-size:0.78rem;margin-top:8px;line-height:1.6"></div>
+                  </details>
+                </div>
+              </div>
+
+              <div class="tpl-preview-col">
+                <h4 style="margin-top:0">Pratinjau Struk</h4>
+                <p style="font-size:0.76rem;color:var(--text-muted);margin-top:-6px">
+                  Contoh transaksi fiktif, ikut berubah tiap diedit di sebelah kiri. Logo dimuat langsung dari URL (tanpa CORS),
+                  jadi bisa tetap tampil meski nanti gagal saat dikonversi untuk printer thermal.
+                </p>
+                <div id="strukPreviewWrap" style="display:flex;justify-content:center;background:#f1f5f9;padding:16px;border-radius:8px">
+                  <div id="strukPreview" style="width:100%;max-width:260px;background:#fff;padding:12px;box-shadow:0 1px 4px rgba(0,0,0,0.15);font-family:'Courier New',monospace;font-size:0.76rem"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="span-2"><button type="submit" class="btn-primary">Simpan Pengaturan</button></div>
+        </form>
+
+        <div class="card" style="margin-top:16px">
+          <h4>Import Produk dari CSV</h4>
+          <p style="font-size:0.85rem;color:var(--text-muted)">
+            Format kolom: Nama_Produk, Kategori, Harga_Beli, Harga_Jual, Stok, Satuan, Barcode.
+            Aman dijalankan berulang &mdash; produk dengan nama yang sama tidak akan dobel.
+          </p>
+          <input type="file" id="csvFile" accept=".csv">
+          <label style="display:flex;align-items:center;gap:6px;margin:10px 0;font-size:0.85rem">
+            <input type="checkbox" id="csvOverwrite" style="width:auto"> Timpa data produk yang sudah ada (update harga/stok)
+          </label>
+          <div style="display:flex;gap:8px">
+            <button type="button" class="btn-secondary" onclick="importProdukCsv(true)">🔍 Pindai (Dry-run)</button>
+            <button type="button" class="btn-primary" onclick="importProdukCsv(false)">Jalankan Import</button>
+          </div>
+          <div id="importReport" style="margin-top:10px;font-size:0.85rem"></div>
+        </div>
+      </section>
+
+      <!-- ---------------- AKUN SAYA ---------------- -->
+      <section id="section-akun" class="content-section">
+        <h3>Akun Saya</h3>
+        <form id="akunForm" class="card form-grid" style="max-width:480px">
+          <div class="span-2"><label>Password Saat Ini</label><input type="password" id="akCurPass" required autocomplete="current-password"></div>
+          <div><label>Nama Tampilan (opsional)</label><input type="text" id="akNewNama" autocomplete="off" placeholder="Nama yang tercetak di struk, mis. Budi"></div>
+          <div><label>Username Baru (opsional)</label><input type="text" id="akNewUser" autocomplete="off" placeholder="Kosongkan bila tidak diubah"></div>
+          <div><label>Password Baru (opsional)</label><input type="password" id="akNewPass" autocomplete="new-password" placeholder="Min. 6 karakter"></div>
+          <p class="span-2" style="font-size:0.78rem;color:var(--text-muted);margin:-6px 0 0">
+            "Nama Tampilan" berbeda dari username — ini yang muncul di kolom "Kasir" pada struk dan sapaan di aplikasi.
+          </p>
+          <div class="span-2"><button type="submit" class="btn-primary">Simpan Perubahan</button></div>
+          <p class="span-2" style="font-size:0.82rem;color:var(--text-muted);margin:0">
+            Setelah disimpan, Anda akan otomatis keluar dan perlu login ulang dengan data baru.
+          </p>
+        </form>
+      </section>
+
+    </main>
   </div>
+</div>
 
-  <div id="toasts" aria-live="polite"></div>
-  <div id="modals"></div>
+<!-- ======================= MODAL PRODUK ======================= -->
+<div id="modalProduk" class="modal">
+  <div class="modal-box">
+    <h3 id="produkModalTitle">Tambah Produk</h3>
+    <form id="produkForm" class="form-grid">
+      <input type="hidden" id="pmId">
+      <div class="span-2"><label>Nama Produk</label><input type="text" id="pmNama" required></div>
+      <div><label>Kategori</label><input type="text" id="pmKategori"></div>
+      <div><label>Satuan</label><input type="text" id="pmSatuan" placeholder="pcs"></div>
+      <div><label>Harga Beli</label><input type="number" id="pmHargaBeli" min="0"></div>
+      <div><label>Harga Jual</label><input type="number" id="pmHargaJual" min="0" required></div>
+      <div><label>Stok</label><input type="number" id="pmStok" min="0"></div>
+      <div><label>Barcode</label><input type="text" id="pmBarcode"></div>
+      <div class="span-2 modal-actions">
+        <button type="button" class="btn-secondary" onclick="closeProdukModal()">Batal</button>
+        <button type="submit" class="btn-primary">Simpan</button>
+      </div>
+    </form>
+  </div>
+</div>
 
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
-  <script>
-  (function () {
-    var errs = [];
-    window.addEventListener('error', function (e) { try { errs.push((e.message || 'Galat') + (e.filename ? ' @ ' + String(e.filename).split('/').pop() + ':' + e.lineno : '')); } catch (x) { } });
-    window.addEventListener('unhandledrejection', function (e) { try { errs.push('Promise: ' + (e.reason && e.reason.message ? e.reason.message : e.reason)); } catch (x) { } });
-    window.__bootGuard = errs;
-    setTimeout(function () {
-      var b = document.getElementById('boot'); if (!b || b.className.indexOf('out') >= 0 || !b.parentNode) return;
-      var d = document.createElement('div'); d.style.cssText = 'max-width:520px;margin:6px 16px 0;text-align:center;font:13px/1.5 system-ui,sans-serif;color:#c9d3e1';
-      var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
-      var sus = [];
-      try {
-        if (errs.join(' ').indexOf('SyntaxError') >= 0) {
-          var ss = document.getElementsByTagName('script');
-          for (var i = 0; i < ss.length && sus.length < 5; i++) {
-            var tx = ss[i].text || ''; if (tx.length < 3000) continue; var L = tx.split('\n');
-            for (var j = 0; j < L.length && sus.length < 5; j++) {
-              var ln = L[j]; var tl = ln.replace(/^\s+/, ''); if (ln.length < 3 || tl.indexOf('/' + '*') === 0 || tl.indexOf('*') === 0 || tl.indexOf('//') === 0) continue;
-              try { new Function(ln); } catch (x) {
-                if (String(x.message) === 'Invalid or unexpected token') {
-                  var odd = []; for (var k = 0; k < ln.length && odd.length < 6; k++) { var c = ln.charCodeAt(k); if (c > 126 || (c < 32 && c !== 9 && c !== 13)) odd.push('U+' + ('0000' + c.toString(16).toUpperCase()).slice(-4) + '@' + k); }
-                  sus.push('baris ' + (j + 1) + ' [' + ln.length + ' huruf] ' + (odd.length ? 'karakter: ' + odd.join(',') + ' | ' : '') + ln.slice(0, 110));
-                }
-              }
-            }
-          }
-        }
-      } catch (x2) { sus.push('(pemeriksaan gagal: ' + x2.message + ')'); }
-      d.innerHTML = '<div style="font-weight:700;color:#fff;margin-bottom:6px">Pemuatan lebih lama dari biasanya</div><div>' + (errs.length ? 'Terdeteksi galat:<br><code style="color:#FFC7A8;word-break:break-word">' + esc(errs.slice(0, 3).join(' | ')) + '</code>' + (sus.length ? '<br><br>Baris mencurigakan:<br><code style="color:#FFC7A8;word-break:break-all;font-size:11px;display:block;text-align:left">' + esc(sus.join('\n')).replace(/\n/g, '<br>') + '</code>' : '') : 'Server belum menjawab. Tunggu sebentar atau coba muat ulang.') + '</div><div style="margin-top:12px"><button id="bgReload" style="height:36px;padding:0 14px;border-radius:8px;border:0;background:#F26522;color:#fff;font-weight:700;cursor:pointer">Muat ulang</button> <button id="bgClear" style="height:36px;padding:0 14px;border-radius:8px;border:1px solid #475569;background:transparent;color:#c9d3e1;font-weight:600;cursor:pointer">Hapus data lokal &amp; muat ulang</button></div>';
-      b.appendChild(d);
-      document.getElementById('bgReload').onclick = function () { location.reload(); };
-      document.getElementById('bgClear').onclick = function () { try { localStorage.clear(); } catch (x) { } try { sessionStorage.clear(); } catch (x) { } location.reload(); };
-    }, (window.__BOOT_T || 12000));
-  })();
-  </script>
-  <script>
-  // Pengganti scriptlet server <?!= JSON.stringify(verif||'') ?>: dibaca dari ?v= di URL (link verifikasi QR dokumen).
-  (function () {
-    var raw = (new URLSearchParams(location.search).get('v') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 10);
-    window.__VERIF = raw.length === 10 ? raw.slice(0, 5) + '-' + raw.slice(5) : '';
-  })();
-  </script>
-  <script>
-  // Pengganti scriptlet server <?!= JSON.stringify(bukti||'') ?> (baru di v1.37.2): dibaca dari ?b= di URL
-  // (link bukti RTP dari ekspor Excel). Sanitasi sama seperti server: hanya karakter ID Drive, maks 80.
-  (function () {
-    window.__BUKTI = (new URLSearchParams(location.search).get('b') || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 80);
-  })();
-  </script>
-  <script src="./js/config.js"></script>
-  <script>
-  if (!window.MYHOMS_API || /GANTI_|XXXX/.test(window.MYHOMS_API)) {
-    document.addEventListener('DOMContentLoaded', function () {
-      var b = document.getElementById('boot'); if (b) b.innerHTML = '<div style="padding:16px;text-align:center;font:14px system-ui,sans-serif;color:#fff">Konfigurasi belum lengkap: isi <code>js/config.js</code> dengan URL Web App Apps Script Anda.</div>';
+<!-- ======================= MODAL PRATINJAU TEMPLATE STRUK ======================= -->
+<div id="modalPreviewTemplate" class="modal">
+  <div class="modal-box" style="max-width:340px">
+    <h3 id="previewTemplateTitle">Pratinjau Struk</h3>
+    <div style="display:flex;justify-content:center;background:#f1f5f9;padding:16px;border-radius:8px;margin:10px 0">
+      <div id="previewTemplateReceipt" style="width:260px;background:#fff;padding:14px;box-shadow:0 1px 4px rgba(0,0,0,0.15);font-family:'Courier New',monospace;font-size:0.78rem"></div>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn-secondary" onclick="closePreviewTemplateModal()">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<div id="toastBox" class="toast-box"></div>
+
+<script src="./js/config.js"></script>
+<script src="./js/printer.js"></script>
+<script src="./js/app.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').catch(function (e) { console.warn('SW gagal:', e); });
     });
   }
-  </script>
-  <script src="./js/app.js"></script>
-  <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js').catch(function (e) { console.error('SW gagal:', e); }); });
-    }
-  </script>
+  let _installPrompt;
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); _installPrompt = e; });
+</script>
 </body>
 </html>
